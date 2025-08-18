@@ -1,0 +1,320 @@
+Challenge 1 -solution
+def separator():
+        letter_list = []
+        number_list = []
+        other_list = []
+        for x in txt:
+                if x.isalpha():
+                        letter_list.append(x)
+                elif x.isdigit(): 
+                        number_list.append(x)
+                else:
+                        other_list.append(x)
+                
+        print(letter_list)
+        print(number_list)
+        print(other_list)
+          
+
+txt = input()
+output = separator()
+print(output)
+******************************************************************************************************************************************************
+
+Challenge 2 - solution
+#oriinal list
+mylist = [5, 2, 9, 1, 5, 6, 9, 3, 2]
+unique_list = []
+
+#to- remove duplicates (3 ways)
+# using list constructor and set() (begineer)
+"""unique_list = list(set(mylist))
+print(unique_list)
+"""
+#or-(for loop and if condition) & (keeps original order) (begineer)
+"""for x in mylist:
+    if x not in unique_list:
+        unique_list.append(x)
+
+print(unique_list)"""
+
+#or -using (dict) (best)
+unique_list = list(dict.fromkeys(mylist))
+print(unique_list)
+ 
+#to sort it (if we use the set() it gets sorted)
+"""unique_list_sort = list(set(unique_list))
+print(unique_list_sort)
+"""
+#or use the list sort()- to sort in its place
+"""unique_list.sort() #assing not allowed
+print(unique_list)
+"""
+#or use the sorted() - to sort and assign to new var
+unique_list_sorted = sorted(unique_list) # assigning allowed
+print(unique_list_sorted)
+
+#second smallest and sec largest 
+# we kn after sort the sec -s and -l (index) will be [1] and [-1]
+#simply printing index
+print(unique_list_sorted[1])
+print(unique_list_sorted[-2])
+
+****************************************************************************************************************************************
+Challenge_3 - solution
+#Note: union, intersection, difference oly works with sets !
+
+#SET VALUES FROM INPUT USERS
+SET_A = input("SET A: ") #strings Form
+SET_B = input("SET B: ")
+
+#For union of SET A AND SET B
+# 1. convert string to sets, buz union oly works on sets
+# 2. splite the input based on "," (commas) 
+# 3. USE Union() or | - on SET A ANF SET B 
+SET_A = set(SET_A.split(","))
+SET_B = set(SET_B.split(","))
+"""union = SET_A.union(SET_B) #Beginner"""
+#or 
+union = SET_A | SET_B # Best
+
+print(union)
+
+#For intersection
+"""intersection = SET_A.intersection(SET_B) #Beginner"""
+#or 
+intersection = SET_A & SET_B
+print(intersection)
+
+#For difference
+"""diff = SET_A.difference(SET_B) #Beginner"""
+#or
+diff = SET_A - SET_B #Best
+print(diff)
+
+***************************************************************************************************************************************
+Challenge_4 - solution
+#Vowels counter
+# taking input str
+word = input("Enter any word:")
+
+#count the number of Vowels using for loop and if condition
+check = ['a','e','i','o','u']
+count = 0
+for item in word:
+    if item in check:
+        count = count + 1
+        
+#print count
+print("Number of Vowels is :",count)
+
+************************************************************************************************************************************
+Challenge_5 - solution
+#Note: there is no direact avg function like sum, min, max 
+# use sum / total num of items 
+#Given List
+mylist = [10, 20, 30, 40, 50]
+
+# Finf Sum, min, max, Average #best
+Sum = sum(mylist)
+min = min(mylist)
+max = max(mylist)
+avg = sum(mylist) / len(mylist)
+
+print(f"sum:{Sum}, min:{min},max:{max},avg:{avg}")
+
+#Bonus: if list is empty, to avoid the div by 0 !
+# use a if conditon
+
+#other way by using import func - statistics #good !
+"""import statistics
+
+avg = statistics.mean(mylist)
+print(avg)
+"""
+***********************************************************************************************************************************
+Challenge_6 - solution
+#given list to swap
+mylist = [1, 2, 3, 4]
+
+# to swap first and last items 
+#using temp var #Begineer
+"""temp = mylist[0]
+mylist[0] = mylist[-1]
+mylist[-1] = temp
+
+print(mylist)"""
+
+# using swap easy pytonic way (it is something oly python allows)
+mylist[0], mylist[-1] = mylist[-1], mylist[0] # simple and Best
+
+print(mylist)
+*************************************************************************************************************************************
+Challenge_7 - solution
+#Note: Refer Challenge 2 , then this !
+
+#Taking user input
+value = (input("enter number (separated by commas):"))
+
+#Since input()-funtion, oly grabs str ! we need to convert into int and also separate by ","
+value = [int(x) for x in value.split(",")] # best way convert to intput val to int !
+"""
+#remove duplicate 
+unique_val = list(set(value)) # beginner
+
+"""
+#or using dict to unique_val
+unique_val = list(dict.fromkeys(value)) # Best way to get unique val
+
+
+#by using set it order automatically
+unique_val = sorted(unique_val) # beginner
+
+# jst print the unique sorted value
+print(unique_val)
+
+***********************************************************************************************************************************
+Challenge_8 - solution
+#Taking User input
+word = input("Enter a palindrome Word!:")
+
+#checking palindrome by equal operator and revering the word and using If condition
+if word == word[::-1]: # Best way to reverse String word[::-1]
+    print("word is a palindrome:",word)
+else:
+    print("It is not a palindrome")
+
+#other way to reverse string
+
+#using for loop 
+reversed_word = ""
+
+for char in word:
+    reversed_word = char + reversed_word
+
+# now check for palindrome using if condition
+if word == reversed_word:
+     print("word is a palindrome:",word)
+else:
+    print("It is not a palindrome")
+    
+
+# or we can reverse by join() - str funtion
+
+reversed_word = "".join(reversed(word))
+if word == reversed_word:
+     print("word is a palindrome:",word)
+else:
+    print("It is not a palindrome")
+
+***************************************************************************************************************************
+Challenge_9 - solution
+#given data of list of tuple
+data = [('a', 1), ('b', 2), ('c', 3)]
+
+#convert into dict
+dict = dict(data) #Best way to convert list to dict !
+print(dict)
+
+#or other way by key, value
+"""key , value = zip(*data) # using zip() to unpack the list items !
+mydict = dict(zip(key, value))
+print(mydict)"""
+
+**************************************************************************************************************************
+Challenge_10 - solution
+
+# taking user input 
+data = input("enter number (sepatated by commas)")
+
+#Since input()-funtion, oly grabs str ! we need to convert into int and also separate by ","
+data = [int(x) for x in data.split(",")]
+
+"""even_list =[]
+odd_list = []
+
+#using for loop check if it is odd or even Using basic math (modulo's)
+for x in data:                  # Beginner 
+    if x%2 == 0:
+        even_list.append(x)
+    else:
+        odd_list.append(x)
+
+# print the list       
+print(even_list)
+print(odd_list)
+"""
+# or Best way using list comphrension
+even = [x for x in data if x % 2 == 0] #Best Way
+odd = [x for x in data if x % 2 != 0]
+
+# print the list   
+print(even)
+print(odd)
+
+***********************************************************************************************************************
+Beginner Interview Level -Solutions
+*******************************************************************************************************************
+Q1 - Solution !
+
+a = [1,2,3]
+b = (a,4)
+a.append(5)
+
+# Ans1: 
+# b = ([1, 2, 3, 5], 4)
+# The datatype of b is tuple.
+
+# Ans2:
+# Tuples are immutable, but the objects inside them can still be mutable.
+# In this case, the tuple itself is not changing — you're modifying the list `a`.
+# Since the tuple holds a reference to that list, any change to the list is reflected inside the tuple.
+
+**************************************************************************************************************************
+Q2 - Solution !
+# Given string
+s = "abcABC123!@#abc"
+
+# To print all unique **alphabet characters** (ignore digits/symbols)
+mystring = list(set(s.lower()))
+
+mystring = [x for x in mystring if x.isalpha()]
+
+mystring.sort()
+
+print(mystring)
+
+***************************************************************************************************************************
+Q3 - Solution !
+
+#Given data
+data = [True, False, 1, 0, 'True', '', [], [0], (), (0,), None]
+
+#Filter Falsy automatically
+truthy = list(filter(None, data))
+#print 
+print(truthy)
+********************************************************************************************************************
+Q4 - Solution !
+# common Mistake
+a = (1)     # this is a int
+print(type(a)) 
+
+b = (1,)    #this is a tuple with one element
+print(type(b))
+
+c = (1, 2) + (3, ) #tuple is immutable , but we can concatenate
+print(c)
+print(type(c))
+
+d = (1 + 2,) # it add and store total as tuple element
+print(d)
+print(type(d))
+***********************************************************************************************************************************
+Q5 - Solution !
+# Ans: the result is false ! buz, in chained operation python interprets as (and)
+# for example: x > 5 == true , is chained opertation !
+# but python interpret as x > 5 and 5 == True !
+# so x > 5, means 10 > 5 , true ! but 5 == True ! so, it assign False !
+***********************************************************************************************************************
+
