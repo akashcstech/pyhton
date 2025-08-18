@@ -137,7 +137,7 @@ print(person["age"])
 21.Write a program to check if a number is even or odd using if...else.
 --------------------------------------------------------------------------------------
 number = 10
-if number % 2 == 0;
+if number % 2 == 0:
   print('number is even')
 else:
   print('number is odd')
@@ -284,8 +284,10 @@ class Car:
         self.year = year
 
     def status(self):
-        return "Running " + self.branddef listsum(num):
-    return sum(num)
+        return "Running " + self.brand
+  
+   def listsum(num):
+        return sum(num)
     
 num = [1,2,3,4,5,6]
 print(listsum(num))
@@ -301,7 +303,7 @@ print(obj1.status())
 ------------------------------------------------------------------------------------------------------------------
 class Animal:
     def sound(self):
-        print("Meow")
+        print("Some Sound")
 
 
 class Dog(Animal):
@@ -319,11 +321,11 @@ obj2.sound()
 -----------------------------------------------------------------------------------------------------------------------------
 class Cat:
     def speak(self):
-        print("meow")
+        return "Meow"
 
 class Cow: 
     def speak(self):
-        print("Moo")
+        return "Moo"
         
 
 obj1 = Cat()
@@ -392,5 +394,7 @@ def g_var():
 
 print(g_var())
 -----------------------------------------------------------------------------------------------------------
+43. 
+
 
 
