@@ -424,6 +424,14 @@ x = datetime.datetime.now()
 
 print(x.strftime("%d-%m-%Y %I:%M:%S %p"))
 -----------------------------------------------------------------------------------------
+46. Calculate your age by subtracting your birth year from the current year.
+-----------------------------------------------------------------------------------------
+import datetime
+DOB = datetime.date(2004, 4, 23)
+today = datetime.date.today()
 
+Age = today.year - DOB.year - ((today.month, today.day) < (DOB.month, DOB.day))
+
+print(Age)
 
 
